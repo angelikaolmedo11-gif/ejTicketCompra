@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ejercicio ticket de compra</title>
+    <style>
+        /* El cuadro de la lista con scroll */
+        #lista {
+            border: 1px solid black;
+            height: 200px;
+            width: 250px;
+            overflow-y: auto;
+            margin: 10px 0;
+            padding: 5px;
+        }
+        /* Estilo para el número del total */
+        #total {
+            font-size: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="concepto" placeholder="Concepto">
+    <input type="number" id="importe" placeholder="Importe">
+    
+    <button onclick="agregar()">Añadir</button>
+    <button onclick="borrar()">Borrar último</button>
+
+    <div id="lista"></div>
+    
+    <div id="total">0</div>
+
+    <script>
+        // Array para guardar los precios y poder restar al borrar
+        let precios = [];
+
+        function agregar() {
+            let c = document.getElementById("concepto");
+            let i = document.getElementById("importe");
+            let lista = document.getElementById("lista");
+            let totalDiv = document.getElementById("total");
+
+            if (c.value && i.value) {
+                // 1. Mostrar en la lista
+                lista.innerHTML += `<div>${c.value}: ${i.value}</div>`;
+                
+                // 2. Guardar el precio en el array y sumar al total
+                precios.push(parseFloat(i.value));
+                actualizarTotal();
+
+                // 3. Limpiar inputs
+                c.value = ""; i.value = "";
+            }
+        }
+
+        function borrar() {
+            let lista = document.getElementById("lista");
+            
+            if (precios.length > 0) {
+                // 1. Quitar el último elemento visual (el último div)
+                lista.removeChild(lista.lastChild);
+                
+                // 2. Quitar el último precio del array y actualizar total
+                precios.pop();
+                actualizarTotal();
+            }
+        }
+
+        function actualizarTotal() {
+            // Suma todos los números que hay en el array 'precios'
+            let suma = precios.reduce((a, b) => a + b, 0);
+            document.getElementById("total").innerText = suma;
+        }
+    </script>
+
+</body>
+</html>
